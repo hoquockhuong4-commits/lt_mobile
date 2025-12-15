@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyShare - Chia sẻ để cùng tiến xa</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const cloudLeft = document.querySelector(".cloud-left");
+        const cloudRight = document.querySelector(".cloud-right");
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                // Thêm class animate khi element xuất hiện
+                cloudLeft.classList.add("animate");
+                cloudRight.classList.add("animate");
+
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.3,
+          }
+        );
+
+        const cloudSection = document.querySelector(".cloud-section");
+        if (cloudSection) {
+          observer.observe(cloudSection);
+        }
+      });
+    </script>
+  </head>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <body>
+    <!-- Header -->
+    <header id="header">
+      <nav>
+        <a href="#" class="logo">
+          <img
+            src="/StudyShare/img/logo.png"
+            alt="StudyShare Logo"
+            class="logo-pic"
+          />
+          <span>StudyShare</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#problem">Vấn đề</a></li>
+          <li><a href="#solution">Giải pháp</a></li>
+          <li><a href="#features">Tính năng</a></li>
+          <li><a href="#screens">Giao diện</a></li>
+        </ul>
+        <a href="#links" class="btn-download">Xem thiết kế</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div id="start" class="hero-container">
+        <div class="hero-content">
+          <h1>
+            Học tập thông minh<br />
+            với <span class="highlight">StudyShare</span>
+          </h1>
+          <p class="hero-tagline">Chia sẻ để cùng tiến xa</p>
+          <p class="hero-description">
+            Nền tảng kết nối sinh viên mua bán tài liệu học tập - Tiết kiệm chi
+            phí, lan tỏa tri thức, xây dựng cộng đồng học tập bền vững.
+          </p>
+          <div class="hero-buttons">
+            <a href="#features" class="btn btn-primary"> Khám phá ngay</a>
+            <a href="#solution" class="btn btn-secondary"> Tìm hiểu thêm </a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-image-placeholder">
+            <img src="../StudyShare/img/onBoarding.png" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">VẤN ĐỀ</span>
+          <h2 class="section-title">Thách thức sinh viên đang đối mặt</h2>
+          <p class="section-description">
+            Chi phí học tập ngày càng tăng cao, tài liệu bị lãng phí và thiếu
+            nền tảng kết nối
+          </p>
+        </div>
+        <div class="problem-grid">
+          <div
+            class="problem-card"
+            style="background-color: rgb(255, 238, 234)"
+          >
+            <div class="icon-wrapper cost">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2v20M7 7h8a3 3 0 010 6H9a3 3 0 000 6h8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Chi phí cao ngất ngưởng</h3>
+            <p>
+              Sinh viên phải chi tiêu nhiều cho sách giáo trình, tài liệu học
+              tập mới, đặc biệt là những cuốn sách chỉ sử dụng trong một học kỳ.
+            </p>
+          </div>
+
+          <div
+            class="problem-card"
+            style="background-color: rgb(242, 235, 255)"
+          >
+            <div class="icon-wrapper waste">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 7h16M9 7V5h6v2M6 7l1 14h10l1-14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Tài liệu bị lãng phí</h3>
+            <p>
+              Sau khi học xong, rất nhiều tài liệu có giá trị bị bỏ không hoặc
+              vứt đi thay vì được tái sử dụng hiệu quả.
+            </p>
+          </div>
+
+          <div class="problem-card" style="background-color: #edfdfe">
+            <div class="icon-wrapper connect">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M16 11a4 4 0 01-8 0M2 12a10 10 0 0020 0"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Khó tìm người mua/bán</h3>
+            <p>
+              Không có nền tảng tập trung để sinh viên dễ dàng kết nối với nhau
+              trong việc mua bán tài liệu học tập.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Solution Section -->
+    <section id="solution" class="section solution-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">GIẢI PHÁP</span>
+          <h2 class="section-title">Giá trị cốt lõi StudyShare mang lại</h2>
+        </div>
+        <div class="solution-content">
+          <div class="solution-text">
+            <h2>
+              Nền tảng kết nối sinh viên tại
+              <span style="color: rgb(252, 136, 101)">Đại học Bách Khoa</span>
+            </h2>
+            <p>
+              StudyShare là cầu nối giữa những người có nhu cầu mua và bán tài
+              liệu học tập, tạo ra một hệ sinh thái bền vững cho cộng đồng sinh
+              viên.
+            </p>
+            <div class="solution-features">
+              <div
+                class="solution-feature"
+                style="background: #fff3e8; border-radius: 12px; padding: 16px"
+              >
+                <div class="solution-feature-icon" style="color: #ff8c42">
+                  <svg viewBox="0 0 24 24" fill="none" width="32" height="32">
+                    <path
+                      d="M12 2v20M7 7h8a3 3 0 010 6H9a3 3 0 000 6h8"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="solution-feature-content">
+                  <h4>Tiết kiệm chi phí</h4>
+                  <p>Mua tài liệu đã qua sử dụng với giá hợp lý.</p>
+                </div>
+              </div>
+
+              <div
+                class="solution-feature"
+                style="background: #e8fff1; border-radius: 12px; padding: 16px"
+              >
+                <div class="solution-feature-icon" style="font-size: 32px">
+                  ♻️
+                </div>
+                <div class="solution-feature-content">
+                  <h4>Tái sử dụng những dụng cụ học tập</h4>
+                  <p>Giảm lãng phí những học liệu đã không còn sử dụng.</p>
+                </div>
+              </div>
+
+              <div
+                class="solution-feature"
+                style="background: #e8f1ff; border-radius: 12px; padding: 16px"
+              >
+                <div class="solution-feature-icon" style="font-size: 32px">
+                  🤝
+                </div>
+                <div class="solution-feature-content">
+                  <h4>Kết nối cộng đồng</h4>
+                  <p>Xây dựng mạng lưới sinh viên hỗ trợ lẫn nhau</p>
+                </div>
+              </div>
+
+              <div
+                class="solution-feature"
+                style="background: #fffbe8; border-radius: 12px; padding: 16px"
+              >
+                <div class="solution-feature-icon" style="font-size: 32px">
+                  ⚡
+                </div>
+                <div class="solution-feature-content">
+                  <h4>Trao đổi một cách nhanh chóng</h4>
+                  <p>Tìm kiếm và liên hệ dễ dàng trong vài phút</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="solution-image">
+            <div class="solution-image-placeholder">
+              <img
+                src="../StudyShare/img/logo.png"
+                style="width: 400px; height: auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section section-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">TÍNH NĂNG</span>
+          <h2 class="section-title">Tính năng nổi bật MVP</h2>
+          <p class="section-description">
+            Các chức năng cốt lõi giúp sinh viên mua bán tài liệu học tập dễ
+            dàng
+          </p>
+        </div>
+
+        <div class="features-list">
+          <!-- Feature 1 -->
+          <div class="feature-item">
+            <div class="feature-content">
+              <div class="feature-icon">
+                <i data-lucide="layout-grid"></i>
+              </div>
+              <h3>Bảng tin sản phẩm</h3>
+              <p>
+                Hiển thị danh sách tài liệu đang được rao bán với hình ảnh, giá
+                cả, tình trạng và thông tin người bán rõ ràng, cập nhật liên
+                tục.
+              </p>
+            </div>
+            <div class="feature-media">
+              <div class="phone-row">
+                <img src="/StudyShare/img/HomePage.png" alt="Feed 1" />
+                <img src="/StudyShare/img/PostDetail.png" alt="Feed 2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-item reverse">
+            <div class="feature-content">
+              <div class="feature-icon">
+                <i data-lucide="search"></i>
+              </div>
+              <h3>Danh mục & Tìm kiếm sản phẩm</h3>
+              <p>
+                Tìm kiếm nhanh theo tên sách, môn học, khoa và lọc theo danh mục
+                giúp người dùng tiếp cận đúng tài liệu cần thiết.
+              </p>
+            </div>
+            <div class="feature-media">
+              <div class="phone-row">
+                <img src="/StudyShare/img/Category.png" alt="Feed 1" />
+                <img src="/StudyShare/img/SearchPage.png" alt="Feed 2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-item">
+            <div class="feature-content">
+              <div class="feature-icon">
+                <i data-lucide="message-circle"></i>
+              </div>
+              <h3>Liên hệ trực tiếp</h3>
+              <p>
+                Cho phép người mua liên hệ trực tiếp với người bán để trao đổi,
+                thương lượng giá và thống nhất hình thức giao dịch thuận tiện.
+              </p>
+            </div>
+            <div class="feature-media">
+              <div class="phone-row">
+                <img src="/StudyShare/img/MessDetail.png" alt="Chi tiết chat" />
+                <img
+                  src="/StudyShare/img/MessageList.png"
+                  alt="Danh sách chat"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="feature-item reverse">
+            <div class="feature-content">
+              <div class="feature-icon">
+                <i data-lucide="plus-square"></i>
+              </div>
+              <h3>Đăng bài bán hàng</h3>
+              <p>
+                Đăng bài bán tài liệu nhanh chóng với biểu mẫu đơn giản, hỗ trợ
+                upload hình ảnh và chỉnh sửa thông tin dễ dàng.
+              </p>
+            </div>
+            <div class="feature-media">
+              <div class="phone-row">
+                <img src="/StudyShare/img/CreatePost1.png" alt="Feed1" />
+                <img src="/StudyShare/img/CreatePost2.png" alt="Feed2" />
+                <img src="/StudyShare/img/CreatePost3.png" alt="Feed2" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screens Section -->
+    <section id="screens" class="section screens-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">GIAO DIỆN</span>
+          <h2 class="section-title">Trải nghiệm người dùng mượt mà</h2>
+          <p class="section-description">
+            Thiết kế trực quan, thân thiện và dễ sử dụng trên mọi thiết bị
+          </p>
+        </div>
+
+        <div class="screens-grid">
+          <!-- Screen 1 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/Launch screem.png"
+                alt="Splash screen"
+              />
+            </div>
+          </div>
+
+          <!-- Screen 2 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Onboarding1.png" alt="Signup screen" />
+            </div>
+          </div>
+
+          <!-- Screen 3 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Onboarding2.png" alt="Signin screen" />
+            </div>
+          </div>
+
+          <!-- Screen 4 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Onboarding3.png" alt="Home screen" />
+            </div>
+          </div>
+
+          <!-- Screen 5 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Login Screen.png" alt="Login screen" />
+            </div>
+          </div>
+
+          <!-- Screen 6 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Sign Up.png" alt="SignUp screen" />
+            </div>
+          </div>
+
+          <!-- Screen 7 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/HomePage.png" alt="Home screen" />
+            </div>
+          </div>
+
+          <!-- Screen 8 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Category.png" alt="Category Screen" />
+            </div>
+          </div>
+
+          <!-- Screen 9 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/SearchPage.png" alt="Search screen" />
+            </div>
+          </div>
+
+          <!-- Screen 10 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/PostDetail.png"
+                alt="PostDetail screen"
+              />
+            </div>
+          </div>
+
+          <!-- Screen 11 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/MessageList.png"
+                alt="MessageList screen"
+              />
+            </div>
+          </div>
+          <!-- Screen 12 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/MessDetail.png"
+                alt="MessDetail screen"
+              />
+            </div>
+          </div>
+          <!-- Screen 13 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/MainProfilePage.png"
+                alt="MainProfilePage screen"
+              />
+            </div>
+          </div>
+          <!-- Screen 14 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/PostDetailSeller.png"
+                alt="PostDetailSeller screen"
+              />
+            </div>
+          </div>
+          <!-- Screen 15 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/PostDetailSellerSold.png"
+                alt="PostDetailSellerSold screen"
+              />
+            </div>
+          </div>
+          <!-- Screen 16 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/ProfilePage.png" alt="Profile screen" />
+            </div>
+          </div>
+
+          <!-- Screen 17 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Pass1.png" alt="Change pass Screen" />
+            </div>
+          </div>
+
+          <!-- Screen 18 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Pass2.png" alt="Change pass 2 screen" />
+            </div>
+          </div>
+          <!-- Screen 19 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/CreatePost.png"
+                alt="CreatePost screen"
+              />
+            </div>
+          </div>
+
+          <!-- Screen 20 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/CreatePost1.png"
+                alt="CreatePost1 Screen"
+              />
+            </div>
+          </div>
+
+          <!-- Screen 21 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/CreatePost2.png"
+                alt="CreatePost2 screen"
+              />
+            </div>
+          </div>
+          <!-- Screen 22 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img
+                src="/StudyShare/img/CreatePost3.png"
+                alt="CreatePost3 screen"
+              />
+            </div>
+          </div>
+
+          <!-- Screen 23 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Edit.png" alt="Edit Screen" />
+            </div>
+          </div>
+
+          <!-- Screen 24 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Edit1.png" alt="Edit1 screen" />
+            </div>
+          </div>
+          <!-- Screen 25 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Edit2.png" alt="Edit2 Screen" />
+            </div>
+          </div>
+
+          <!-- Screen 26 -->
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/StudyShare/img/Edit3.png" alt="Edit3 screen" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Sẵn sàng tiết kiệm và chia sẻ?</h2>
+          <p>
+            Tham gia cộng đồng StudyShare ngay hôm nay để cùng nhau xây dựng một cộng đồng lành mạnh dành cho sinh viên Bách Khoa
+          </p>
+          <div class="cta-buttons">
+            <a href="#" class="btn btn-white">Tải ứng dụng ngay</a>
+            <a href="#links" class="btn btn-outline">Xem thiết kế đầy đủ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links Section -->
+    <section id="links" class="section links-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">THIẾT KẾ</span>
+          <h2 class="section-title">Khám phá quy trình thiết kế</h2>
+          <p class="section-description">
+            Xem chi tiết hệ thống thiết kế và prototype tương tác hoàn chỉnh
+          </p>
+        </div>
+        <div class="links-grid">
+          <a
+            href="https://www.behance.net/gallery/239663727/L01_AAA"
+            target="_blank"
+            class="link-card"
+          >
+            <div class="link-card-icon">
+              <img src="../StudyShare/img/behance.png" alt="Behance" style="width:40px;height:40px;">
+            </div>
+            <h3>Behance Case Study</h3>
+            <p>
+              Khám phá quy trình thiết kế, nghiên cứu người dùng và các lần lặp
+              lại đã định hình nên StudyShare
+            </p>
+            <div class="link-arrow">Xem trên Behance →</div>
+          </a>
+          <a
+            href="https://www.figma.com/design/yn1U3vEZwPQi2KUUa7YgBv/L01_AAA"
+            target="_blank"
+            class="link-card"
+          >
+            <div class="link-card-icon">
+              <img src="../StudyShare/img/figma.png" alt="Behance" style="width:40px;height:40px;">
+            </div>
+            <h3>Figma Prototype</h3>
+            <p>
+              Tương tác với prototype độ trung thực cao và trải nghiệm toàn bộ
+              luồng người dùng
+            </p>
+            <div class="link-arrow">Mở trong Figma →</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-logo">
+          StudyShare
+        </div>
+        <p class="footer-tagline">Chia sẻ để cùng tiến xa</p>
+
+        <div class="footer-links">
+          <a href="#problem">Vấn đề</a>
+          <a href="#solution">Giải pháp</a>
+          <a href="#features">Tính năng</a>
+          <a href="#screens">Giao diện</a>
+          <a href="#links">Thiết kế</a>
+        </div>
+
+        <div class="team-section">
+          <h3 class="team-title">Đội ngũ phát triển</h3>
+          <div class="team-members">
+            <div class="member-card leader">
+              <div class="member-id">2212956</div>
+              <div class="member-name">Trần Nam Sơn</div>
+            </div>
+            <div class="member-card">
+              <div class="member-id">2211709</div>
+              <div class="member-name">Hồ Quốc Khương</div>
+            </div>
+            <div class="member-card">
+              <div class="member-id">2213539</div>
+              <div class="member-name">Phạm Quốc Toàn</div>
+            </div>
+            <div class="member-card">
+              <div class="member-id">2210319</div>
+              <div class="member-name">Nguyễn Phúc Bình</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 StudyShare. Được thiết kế cho cộng đồng sinh viên Bách
+            Khoa
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+      // Header scroll effect
+      window.addEventListener("scroll", () => {
+        const header = document.getElementById("header");
+        if (window.scrollY > 50) {
+          header.classList.add("scrolled");
+        } else {
+          header.classList.remove("scrolled");
+        }
+      });
+
+      // Smooth scrolling
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const headerOffset = 80;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition =
+              elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Intersection Observer for animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Apply initial styles and observe elements
+      document
+        .querySelectorAll(
+          ".problem-card, .feature-card, .screen-card, .user-card, .solution-feature"
+        )
+        .forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(30px)";
+          el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(el);
+        });
+
+      // Add animation delay to create stagger effect
+      document
+        .querySelectorAll(".features-grid .feature-card")
+        .forEach((card, index) => {
+          card.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+      document
+        .querySelectorAll(".screens-grid .screen-card")
+        .forEach((card, index) => {
+          card.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+  </body>
+</html>
